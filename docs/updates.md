@@ -4,7 +4,7 @@ ORIN looks at the releases of its GitHub repository: 20 seconds after it starts 
 
 ## Once, before the first release
 
-1. Releases made by GitHub (`.github/workflows/release.yml`) fill in `owner` and `repo` by themselves. Only for `npm run release` on your own computer put the real names in `package.json` → `build.publish`. A build with `OWNER`/`REPO` never looks for updates.
+1. `package.json` → `build.publish` names the GitHub owner and repository; both the release workflow and `npm run release` use it. In a fork, put your own names there. A build with `OWNER`/`REPO` never looks for updates.
 2. People must install ORIN with the installer. A copy started with `npm start` does not update itself.
 
 ## Every release

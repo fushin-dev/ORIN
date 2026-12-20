@@ -31,4 +31,5 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --win nsis --publish always -c.publish.provider=github -c.publish.owner=${{ github.repository_owner }} -c.publish.repo=${{ github.event.repository.name }}
+        # owner and repo come from package.json → build.publish; giving them here too made two drafts
+        run: npx electron-builder --win nsis --publish always
