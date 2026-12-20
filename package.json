@@ -1,7 +1,7 @@
 {
   "name": "orin-desk",
   "productName": "ORIN",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A living desktop launcher: your programs are cards in a small universe, and ORIN watches over it.",
   "license": "SEE LICENSE IN ASSETS.md",
   "author": "ORIN contributors",

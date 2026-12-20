@@ -1,6 +1,6 @@
 # Changes
 
-## Next
+## 0.2.0
 
 - Settings → Cards: show or hide each card on the desk, show all hidden cards at once, remove a card.
 - The shelf (Alt+Shift+Space): recent screenshots, downloads and copied texts on a line at the top of the screen; preview, crop with C, copy, drag out, filters. Copied texts stay in memory only.
