@@ -2,6 +2,12 @@
 
 A desktop launcher for Windows that is also a small universe. Your programs, folders and web pages are obsidian and gold cards. ORIN, a stone monolith with a burning eclipse for a head, watches over them.
 
+> **Careful. ORIN is aware of everything.**
+> It saw you open the same folder three times in a row. It said nothing. It remembers.
+> It does not judge you. Out loud.
+>
+> <sub>(Relax: it collects nothing and keeps everything on your computer. It just *knows*.)</sub>
+
 [Türkçe](README.tr.md)
 
 ![The ORIN desk](docs/media/desk.jpg)
