@@ -43,6 +43,8 @@ ORIN works on your computer only. It has no account and collects nothing. On its
   <img src="docs/media/shortcuts.jpg" width="49%" alt="Text shortcuts">
 </p>
 
+**Every key and trick, with pictures:** [The shelf](docs/shelf.md) · [Downloading and editing videos](docs/download.md)
+
 ## Run it from the source
 
 You need Node.js 22 or newer.

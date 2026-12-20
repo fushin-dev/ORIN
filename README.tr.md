@@ -43,6 +43,8 @@ ORIN yalnız senin bilgisayarında çalışır. Hesap istemez, veri toplamaz. Ke
   <img src="docs/media/shortcuts.jpg" width="49%" alt="Metin kısayolları">
 </p>
 
+**Bütün tuşlar ve incelikler, resimleriyle:** [Raf](docs/shelf.tr.md) · [Video indirme ve düzenleme](docs/download.tr.md)
+
 ## Kaynaktan çalıştırma
 
 Node.js 22 ya da yenisi gerekir.
