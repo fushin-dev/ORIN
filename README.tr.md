@@ -2,6 +2,8 @@
 
 Windows için, aynı zamanda küçük bir evren olan bir masaüstü başlatıcı. Programların, klasörlerin ve web sayfaların obsidyen ve altın kartlara dönüşür. Başı yanan bir tutulma olan taş monolit ORIN de onlara göz kulak olur.
 
+> Önce küçük, neşeli bir masa robotuydu. Sonra evrim geçirdi. Şimdi eski konsolların tanrısı.
+>
 > **Dikkat edin, o her şeyin farkında.**
 > Aynı klasörü üst üste üç kez açtığını gördü. Bir şey demedi. Ama unutmadı.
 > Seni yargılamaz. Yüksek sesle.
