@@ -1,0 +1,127 @@
+/* ORIN's universe, his figure, the cards and the scenes. All of it lives inside .orin-world. */
+@keyframes pulse{0%{opacity:0;transform:scale(.55)}18%{opacity:.85}100%{opacity:0;transform:scale(1.5)}}
+@keyframes forming{0%{opacity:0;filter:brightness(2.2) saturate(0)}45%{opacity:.75;filter:brightness(1.7) saturate(.2)}100%{opacity:1}}
+@keyframes twinkle{0%,55%,100%{opacity:.5;scale:.8}74%{opacity:1;scale:1.25}}
+.orin-world{
+--ink:#15110f;--paper:#f3e6c8;--gold:#e8b34c;
+position:fixed;inset:0;z-index:0;isolation:isolate;overflow:clip;background:#05081c;color:#efe6d2;font:14px/1.45 "Segoe UI",sans-serif;user-select:none;
+& *{box-sizing:border-box}
+/* clip, not hidden: the browser scrolls a hidden box to show a focused card, and the whole row slips away */
+.stage{position:fixed;inset:0;overflow:clip;touch-action:none}
+.card{all:unset;position:absolute;left:0;top:0;width:184px;height:248px;cursor:grab;will-change:transform;-webkit-tap-highlight-color:transparent}
+.stage.is-dragging,.stage.is-dragging .card{cursor:grabbing}
+/* name, symbol and light live in the top band, because the lower part is usually below the screen edge */
+.face{position:absolute;inset:0;display:flex;flex-direction:column;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--c) 58%,#241d2b);box-shadow:-6px 4px 14px #0007}
+.head{flex:none;height:52px;display:flex;align-items:center;gap:9px;padding:0 10px 0 9px;background:var(--paper);color:var(--ink);border-bottom:3px solid var(--ink)}
+.icon{flex:none;width:34px;height:34px;padding:5px;border-radius:9px;background:var(--c)}
+.defs{position:absolute}
+svg{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.name{font-weight:800;font-size:15px;line-height:1.1;overflow-wrap:anywhere}
+.art{flex:1;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--c) 45%,#fff) 0 38%,var(--c) 39%)}
+.art{position:relative}
+.art .mark{position:relative;width:74px;height:74px;stroke-width:2}
+.low,.high,.circuit{display:none}
+[data-skin="colour"] .metal{stroke:var(--ink)}
+.sub{padding:8px 11px 0;background:var(--paper);color:#4d4034;font-weight:600;font-size:12.5px;border-top:3px solid var(--ink);min-height:30px}
+.state{display:flex;align-items:center;gap:7px;padding:4px 11px 9px;background:var(--paper);color:#4d4034;font-size:12px}
+.head{position:relative}
+.led{position:absolute;left:33px;top:33px;width:13px;height:13px;border-radius:50%;background:#6b6058;border:2.5px solid var(--ink);box-shadow:0 0 0 1.5px var(--paper)}
+/* cards behind the raised one step back a little */
+.card:not(.is-free) .face{filter:brightness(calc(.74 + .26*var(--up,0)))}
+.card:not(.is-free):hover .face{filter:brightness(.97)}
+.card:focus-visible .face{outline:3px solid var(--gold);outline-offset:2px}
+.card.is-held .face{box-shadow:0 26px 44px #0009}
+/* ---------- ORIN (sample picture) and the opening effect ---------- */
+.orin{position:fixed;left:50%;top:.5vh;height:71vh;aspect-ratio:1;translate:-50% 0;pointer-events:none}
+.light{position:absolute;left:-25%;top:-25%}
+#orinBack{z-index:0}#orinFront{z-index:3}
+.part{position:absolute;left:0;top:0;height:auto;will-change:transform}
+/* the ring is one picture shown twice: its far half behind the wrist, its near half in front */
+.ring.far{clip-path:inset(0 46% 0 0);filter:brightness(.6)}.ring.near{clip-path:inset(0 0 0 54%)}
+.govde{z-index:2;position:absolute;left:36.67%;top:23.17%;width:27.63%;height:67%}
+.pulse{position:fixed;width:46vh;height:46vh;margin:-23vh 0 0 -23vh;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,transparent 22%,color-mix(in srgb,var(--c,#fff) 75%,#fff) 27%,color-mix(in srgb,var(--c,#fff) 45%,transparent) 45%,transparent 100%)}
+.pulse.is-on{animation:pulse .9s cubic-bezier(.16,1,.3,1)}
+.shards{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.shard{position:absolute;left:0;top:0;width:184px;height:248px;will-change:transform}
+.shard .face{box-shadow:none;filter:none}
+.card.is-busy{pointer-events:none}
+.card.is-broken{visibility:hidden}
+.card.is-fading .face{opacity:0;transition:opacity .2s}
+.cracks{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cracks path{stroke:#ffd978;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:var(--crack,1);filter:drop-shadow(0 0 3px #ffb52e)}
+/* the card is drawn anew: outline first, then its colours */
+.card.is-forming .face{animation:forming 1s cubic-bezier(.16,1,.3,1)}
+.card[data-state="running"] .led{background:#4fe08c;box-shadow:0 0 0 1.5px var(--paper),0 0 8px 2px #4fe08c}
+.card[data-state="blocked"] .led{background:#ff6654}
+/* ---------- obsidian and gold face: the same material as ORIN, the project's colour only as a thin light ---------- */
+[data-skin="gold"]{--gold-line:#c8923a;--gold-text:#f1cd7e;--stone:#17151c;--stone-up:#2b2833}
+[data-skin="gold"] .face{border-color:#0a090d;background:linear-gradient(158deg,var(--stone-up),var(--stone) 46%,#0f0e13);box-shadow:inset 0 0 0 1.5px var(--gold-line),-6px 4px 14px #0009}
+[data-skin="gold"] .head{background:linear-gradient(180deg,#322e3a,#1d1a23);color:var(--gold-text);border-bottom:1.5px solid var(--gold-line);margin:1.5px 1.5px 0}
+[data-skin="gold"] .head::after{content:"";position:absolute;left:9px;right:9px;bottom:-4px;height:2.5px;border-radius:2px;background:var(--c);box-shadow:0 0 9px 1px var(--c)}
+[data-skin="gold"] .name{letter-spacing:.045em;text-shadow:0 1.5px 0 #000,0 -1px 0 #fff3}
+[data-skin="gold"] .icon{background:#100e14;box-shadow:inset 0 0 0 1.2px #6f4d1c}
+[data-skin="gold"] .art{background:linear-gradient(118deg,transparent 40%,#8a64282e 41%,#d7a75030 50%,#8a642824 61%,transparent 62%)}
+[data-skin="gold"] .art::before{content:"";position:absolute;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#393542,#17151c 62%,#0c0b10);box-shadow:0 0 0 1.5px var(--gold-line),0 0 0 5px #100e14,0 0 0 6px #6f4d1c,0 5px 12px #000a}
+[data-skin="gold"] .circuit{display:block;position:absolute;inset:0;width:100%;height:100%;stroke:#8d6528;stroke-width:1.5}
+[data-skin="gold"] .circuit circle{fill:#17151c}
+[data-skin="gold"] :is(.low,.high){display:inline}
+[data-skin="gold"] .low{stroke:#050407}
+[data-skin="gold"] .high{stroke:#fff3c4;opacity:.55}
+[data-skin="gold"] .mark{stroke-width:2.5}
+[data-skin="gold"] .sub{background:#131118;color:#e2d3b1;border-top:1.5px solid var(--gold-line);margin:0 1.5px}
+[data-skin="gold"] .state{background:#131118;color:#b3a78d;margin:0 1.5px 1.5px;border-radius:0 0 10px 10px}
+[data-skin="gold"] .led{box-shadow:0 0 0 1.5px #1d1a23}
+[data-skin="gold"] .card[data-state="running"] .led{box-shadow:0 0 0 1.5px #1d1a23,0 0 9px 3px #4fe08c}
+/* the card itself must not be darkened twice on black stone */
+[data-skin="gold"] .card:not(.is-free) .face{filter:brightness(calc(.82 + .18*var(--up,0)))}
+[data-skin="gold"] .card:not(.is-free):hover .face{filter:brightness(1.12)}
+/* a hot gold rim keeps the dark pieces visible against space */
+.edge{position:absolute;inset:0;width:100%;height:100%}
+.edge path{stroke:#ffcf6e;stroke-width:5}
+/* ---------- collage universe ---------- */
+.universe,.bodies{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.universe[hidden]{display:none}
+.hole{position:absolute;left:0;top:0;will-change:transform}
+/* shadows are painted once with the picture; a filter would be reckoned again in every frame */
+.body{position:absolute;left:0;top:0;width:auto;z-index:2;will-change:transform}
+img.body{border-radius:50%;box-shadow:0 5px 8px #0008}
+img.body[src*="halkali-kure"]{border-radius:0;box-shadow:none;background:radial-gradient(circle at 50% 53.5%,#0008 0 40%,#0000 45.5%)}
+.far-light{position:absolute;will-change:translate;transition:scale var(--turn,.4s) cubic-bezier(.3,0,.2,1),opacity var(--turn,.4s) ease}
+.far-light b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 0 9%,var(--tint) 13%,color-mix(in srgb,var(--tint) 34%,transparent) 24%,transparent 62%);opacity:.5;scale:.8}
+.far-light.is-near{--turn:.2s;scale:1.6}
+.far-light.is-last{--turn:1.4s;scale:1.5}
+.far-light.is-out{scale:0;opacity:0}
+.paper{position:absolute;left:-44px;top:-44px;will-change:transform}
+/* four torn sheets with other universes; the soft shadow above the tear is part of the picture. A raised one lies in .sheets, in front of ORIN and the cards */
+.torn{position:absolute;left:0;top:0;height:auto;max-width:none;will-change:transform;z-index:5}
+.sheets{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.stage.has-raised .card{pointer-events:none}
+/* ---------- scenes ---------- */
+.threads{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.part[hidden]{display:none}
+.stage.on-paper{cursor:grab}.stage.is-pulling{cursor:grabbing}
+.stage.on-planet,.stage.on-light,.stage.on-hole{cursor:pointer}
+/* ORIN's words: ink on a torn strip of paper */
+.word{position:fixed;left:calc(50% + 10vh);top:31vh;z-index:700;margin:0;padding:1.1vh 3.4vh 1.3vh 3vh;rotate:-2.5deg;font:600 max(17px,2.7vh)/1.2 Georgia,"Times New Roman",serif;letter-spacing:.07em;color:#1b1622;background:linear-gradient(176deg,#efe6d2,#ddd0b4);clip-path:polygon(0 12%,3% 3%,11% 8%,22% 0,38% 6%,55% 1%,71% 7%,86% 2%,97% 8%,100% 22%,98% 48%,100% 76%,96% 95%,83% 91%,68% 100%,49% 93%,31% 99%,15% 92%,4% 98%,0 80%,2% 45%);pointer-events:none;opacity:0;translate:0 8px;transition:opacity 1.1s ease,translate 1.1s ease}
+.word.is-on{opacity:1;translate:0 0}
+/* the end of the universe */
+.rift{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.rift[hidden]{display:none}
+/* he is leaving, or only his eclipse and his eyes are there */
+.orin.is-fading{transition:opacity var(--fade,2s) ease,rotate 2.2s cubic-bezier(.4,0,.2,1)}
+.orin :is(.govde,.part){transition:opacity 1.5s ease}
+.orin.is-ghost :is(.govde,.part){opacity:0;transition-duration:0s}
+/* alone in the dark he waits for a touch */
+.on-orin{cursor:pointer}
+/* the icons step back while a scene plays and come when the pointer is on them */
+:is(.topbar,.bar-icon){transition:opacity 1.2s}
+.stage{transition:translate 1.5s cubic-bezier(.2,.8,.2,1)}
+.stage.is-away{translate:0 70vh;pointer-events:none;transition:translate .9s cubic-bezier(.6,0,.9,.4)}
+/* rising with ORIN's palms */
+.stage.is-lifted{transition:none;pointer-events:none}
+.orin{transition:rotate 2.2s cubic-bezier(.4,0,.2,1);transform-origin:50% 80%}
+/* more states than open and closed */
+.card:is([data-state="starting"],[data-state="partial"]) .led{background:#ffc45a}
+.card[data-state="starting"] .led{animation:twinkle 1.6s ease-in-out infinite}
+.card.is-faulty .face{filter:grayscale(.75) brightness(.8)}
+}

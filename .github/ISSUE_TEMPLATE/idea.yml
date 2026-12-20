@@ -1,0 +1,10 @@
+name: An idea / Bir fikir
+description: Something ORIN could do. / ORIN'in yapabileceği bir şey.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and why? / Ne isterdin, neden?
+    validations:
+      required: true

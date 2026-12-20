@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title></title>
+<link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="orin/desk.css"><link rel="stylesheet" href="orin/panels.css">
+<script src="brand.js" defer></script><script src="text.js" defer></script><script src="icons.js" defer></script>
+<script src="orin/clock.js" defer></script><script src="orin/paper-math.js" defer></script><script src="orin/threads-gl.js" defer></script><script src="orin/space.js" defer></script><script src="orin/deck-math.js" defer></script><script src="orin/orin.js" defer></script><script src="orin/veins-map.js" defer></script><script src="orin/veins.js" defer></script><script src="orin/orin-parts.js" defer></script><script src="orin/shatter-math.js" defer></script><script src="orin/opening.js" defer></script><script src="orin/crush.js" defer></script><script src="orin/lights.js" defer></script><script src="orin/board.js" defer></script><script src="orin/rift-skin.js" defer></script><script src="orin/rift.js" defer></script><script src="orin/collapse.js" defer></script><script src="orin/finale.js" defer></script><script src="orin/laugh.js" defer></script><script src="orin/paper.js" defer></script><script src="orin/deck.js" defer></script><script src="orin/bar.js" defer></script>
+<script src="dialog.js" defer></script><script src="card-editor.js" defer></script><script src="settings.js" defer></script><script src="app.js" defer></script></head>
+<body><div class="app-shell">
+<div id="world" class="orin-world">
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="orin-gold" gradientUnits="userSpaceOnUse" x1="4" y1="2" x2="26" y2="30"><stop offset="0" stop-color="#fff0b3"/><stop offset=".38" stop-color="#e9b64d"/><stop offset=".62" stop-color="#b9781f"/><stop offset="1" stop-color="#f3cc6b"/></linearGradient></defs></svg>
+<div id="universe" class="universe" aria-hidden="true"><canvas id="sky" class="paper"></canvas><canvas id="dust" class="paper"></canvas><canvas id="near" class="paper"></canvas><canvas id="hole" class="hole"></canvas><div id="bodies" class="bodies"></div></div>
+<canvas id="rift" class="rift" aria-hidden="true" hidden></canvas>
+<canvas id="scene" class="threads" aria-hidden="true"></canvas>
+<div id="papers" class="sheets" aria-hidden="true"></div>
+<div id="shardsFar" class="shards" aria-hidden="true"></div>
+<div id="orin" class="orin" role="img" aria-label="ORIN"><canvas id="orinBack" class="light"></canvas><img class="govde" src="orin/parts/govde.webp" alt="" draggable="false"><canvas id="orinFront" class="light"></canvas></div>
+<div id="pulse" class="pulse" aria-hidden="true"></div>
+<div id="stage" class="stage" role="group"></div>
+<div id="shards" class="shards" aria-hidden="true"></div>
+<div id="sheets" class="sheets" aria-hidden="true"></div>
+<p id="word" class="word" aria-live="polite"></p>
+</div>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span><span data-brand></span><small id="deskDate"></small></span><svg class="muted-mark" viewBox="0 0 24 24" role="img" data-t-label="bar.muted"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM16 9.500l5 5M21 9.500l-5 5"/></svg></div></header>
+<nav class="bar" aria-label="ORIN">
+<button id="addButton" class="bar-icon" type="button" data-t-label="bar.add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button id="settingsButton" class="bar-icon" type="button" data-t-label="bar.settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M12 2.600v3M12 18.400v3M21.400 12h-3M5.600 12h-3M18.600 5.400l-2.100 2.100M7.500 16.500l-2.100 2.100M18.600 18.600l-2.100-2.100M7.500 7.500 5.400 5.400"/><circle cx="12" cy="12" r="6.400"/></svg><i id="updateDot" class="dot" hidden></i></button>
+<button id="fullscreenButton" class="bar-icon" type="button" data-t-label="bar.fullscreen" data-gap aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button id="minimizeButton" class="bar-icon" type="button" data-t-label="bar.minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500h14"/></svg></button>
+<button id="closeButton" class="bar-icon" type="button" data-t-label="bar.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></nav>
+<p id="actionStatus" class="status-line" role="status" aria-live="polite"></p>
+</div>
+<div id="cardOverlay" class="dialog-overlay" hidden><form id="cardDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="cardTitle" novalidate>
+ <header><h2 id="cardTitle"></h2><button class="dialog-close" type="button" data-close data-t-label="edit.cancel">×</button></header>
+ <label class="field"><span data-t="edit.name"></span><input id="cardName" type="text" maxlength="24" autocomplete="off" spellcheck="false"></label>
+ <label class="field"><span data-t="edit.subtitle"></span><input id="cardSubtitle" type="text" maxlength="40" autocomplete="off"></label>
+ <label class="field"><span data-t="edit.kind"></span><select id="cardKind"><option value="file" data-t="edit.file"></option><option value="link" data-t="edit.link"></option></select></label>
+ <div class="field"><label for="cardTarget" data-t="edit.target"></label><input id="cardTarget" type="text" maxlength="2000" autocomplete="off" spellcheck="false"><span id="cardPick" class="pair"><button id="pickFile" class="button" type="button" data-t="edit.pickFile"></button><button id="pickFolder" class="button" type="button" data-t="edit.pickFolder"></button></span></div>
+ <fieldset class="field"><legend data-t="edit.icon"></legend><div id="cardIcons" class="icon-grid"></div></fieldset>
+ <label class="field is-row"><span data-t="edit.colour"></span><input id="cardColour" type="color"></label>
+ <p id="cardNote" class="note" role="alert"></p>
+ <footer><button id="cardRemove" class="button is-quiet" type="button"></button><button class="button" type="button" data-close data-t="edit.cancel"></button><button class="button is-main" type="submit" data-t="edit.save"></button></footer>
+</form></div>
+<div id="settingsOverlay" class="dialog-overlay" hidden><section id="settingsDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+ <header><h2 id="settingsTitle" data-t="set.title"></h2><button class="dialog-close" type="button" data-close data-t-label="set.close">×</button></header>
+ <div id="settingsList"></div>
+</section></div>
+</body></html>

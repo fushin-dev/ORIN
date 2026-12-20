@@ -1,0 +1,11 @@
+/* The short notice at the lower right: plain black, with ORIN's eclipse as its only colour. */
+html,body{margin:0;background:transparent;color:#efe6d2;font:13px/1.4 "Segoe UI",sans-serif;overflow:hidden}
+body{padding:7px}
+section{position:relative;height:92px;box-sizing:border-box;padding:0 18px 0 16px;display:flex;align-items:center;gap:16px;border-radius:14px;background:#0b0b0d;box-shadow:0 4px 10px #0009;animation:rise .26s cubic-bezier(.2,.9,.25,1.1)}
+/* the black sun with its burning rim; what it says stands in the dark middle */
+.notice-icon{flex:none;width:32px;height:32px;margin:0 2px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#0b0b0d 0 61%,#f1cd7e 65%,#d98a2b 69%,#d98a2b00 73%);color:#efe6d2;font-size:13px;font-weight:700;line-height:1}
+.notice-content{min-width:0;flex:1}
+strong{display:block;color:#f5f1e8;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+p{margin:3px 0 0;color:#a9a49b;font-size:12.5px;max-height:35px;overflow:hidden}
+p:empty{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}

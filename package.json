@@ -1,0 +1,34 @@
+{
+  "name": "orin-desk",
+  "productName": "ORIN",
+  "version": "0.1.0",
+  "description": "A living desktop launcher: your programs are cards in a small universe, and ORIN watches over it.",
+  "license": "SEE LICENSE IN ASSETS.md",
+  "author": "ORIN contributors",
+  "repository": "github:fushin-dev/ORIN",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node --test tests/*.test.cjs",
+    "test:desk": "electron tests/desk.electron.cjs",
+    "build": "electron-builder --win nsis --publish never",
+    "release": "electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "orin.desk",
+    "productName": "ORIN",
+    "files": ["src/**/*", "assets/icon.ico", "assets/icon.png", "demo/**/*", "package.json", "LICENSE", "ASSETS.md"],
+    "win": { "target": "nsis", "icon": "assets/icon.ico" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "ORIN-Setup-${version}.${ext}" },
+    "publish": { "provider": "github", "owner": "fushin-dev", "repo": "ORIN" }
+  }
+}

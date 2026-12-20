@@ -1,0 +1,168 @@
+{
+ "en": [
+  {
+   "id": "demo-music",
+   "name": "Music",
+   "subtitle": "Tonight's list",
+   "icon": "music",
+   "color": "#9be0a4",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-journal",
+   "name": "Journal",
+   "subtitle": "Every evening",
+   "icon": "book",
+   "color": "#7fb4e8",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-photos",
+   "name": "Photos",
+   "subtitle": "Summer album",
+   "icon": "camera",
+   "color": "#e89ac0",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-garden",
+   "name": "Garden",
+   "subtitle": "Watering plan",
+   "icon": "leaf",
+   "color": "#b8dc6a",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-launch",
+   "name": "Launch",
+   "subtitle": "First idea",
+   "icon": "rocket",
+   "color": "#ff9a6b",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-maps",
+   "name": "Maps",
+   "subtitle": "Weekend routes",
+   "icon": "pin",
+   "color": "#ff7f7f",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-games",
+   "name": "Games",
+   "subtitle": "Saved worlds",
+   "icon": "gamepad",
+   "color": "#c3a3f0",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-painting",
+   "name": "Painting",
+   "subtitle": "Oil and ink",
+   "icon": "palette",
+   "color": "#f0c05a",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-weather",
+   "name": "Weather",
+   "subtitle": "Clear tonight",
+   "icon": "cloud",
+   "color": "#8ad8ee",
+   "kind": "link",
+   "target": "https://example.com/"
+  }
+ ],
+ "tr": [
+  {
+   "id": "demo-music",
+   "name": "Müzik",
+   "subtitle": "Bu akşamın listesi",
+   "icon": "music",
+   "color": "#9be0a4",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-journal",
+   "name": "Günlük",
+   "subtitle": "Her akşam",
+   "icon": "book",
+   "color": "#7fb4e8",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-photos",
+   "name": "Fotoğraflar",
+   "subtitle": "Yaz albümü",
+   "icon": "camera",
+   "color": "#e89ac0",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-garden",
+   "name": "Bahçe",
+   "subtitle": "Sulama planı",
+   "icon": "leaf",
+   "color": "#b8dc6a",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-launch",
+   "name": "Kalkış",
+   "subtitle": "İlk fikir",
+   "icon": "rocket",
+   "color": "#ff9a6b",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-maps",
+   "name": "Haritalar",
+   "subtitle": "Hafta sonu yolları",
+   "icon": "pin",
+   "color": "#ff7f7f",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-games",
+   "name": "Oyunlar",
+   "subtitle": "Kayıtlı dünyalar",
+   "icon": "gamepad",
+   "color": "#c3a3f0",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-painting",
+   "name": "Resim",
+   "subtitle": "Yağlı boya",
+   "icon": "palette",
+   "color": "#f0c05a",
+   "kind": "link",
+   "target": "https://example.com/"
+  },
+  {
+   "id": "demo-weather",
+   "name": "Hava",
+   "subtitle": "Bu gece açık",
+   "icon": "cloud",
+   "color": "#8ad8ee",
+   "kind": "link",
+   "target": "https://example.com/"
+  }
+ ]
+}
