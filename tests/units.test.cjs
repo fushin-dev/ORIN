@@ -19,6 +19,14 @@ test('a card is saved, changed, read again and removed',()=>{
  assert.equal(cards.save(link({id:made.id,name:'Forest'})).ok,true);const again=new Cards({file});assert.deepEqual(again.list().map(card=>card.name),['Forest']);
  assert.equal(again.remove(made.id).ok,true);assert.equal(new Cards({file}).list().length,0);
 });
+test('a hidden card stays saved, keeps its hiding when edited and comes back',()=>{
+ const file=path.join(folder(),'cards.json'),cards=new Cards({file}),made=cards.save(link());
+ assert.equal(cards.setHidden(made.id,true).ok,true);assert.equal(new Cards({file}).find(made.id).hidden,true);
+ assert.equal(cards.save(link({id:made.id,name:'Forest'})).ok,true);assert.equal(cards.find(made.id).hidden,true);
+ assert.equal(cards.setHidden(made.id,false).ok,true);assert.equal('hidden' in new Cards({file}).find(made.id),false);
+ assert.equal(cards.setHidden('nobody',true).ok,false);assert.equal(cards.setHidden(made.id,'yes').ok,false);
+ assert.equal(problem({...link(),id:'a',hidden:'yes'}),'error.card');assert.equal(problem({...link(),id:'a',hidden:true}),null);
+});
 test('removing every card does not bring the first ones back',()=>{
  const file=path.join(folder(),'cards.json'),first=()=>[{...link(),id:'a'}],cards=new Cards({file,starters:first});cards.remove('a');assert.equal(new Cards({file,starters:first}).list().length,0);
 });

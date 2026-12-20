@@ -41,6 +41,7 @@ if(!app.requestSingleInstanceLock()){app.quit();}else{
   answer('cards',[],()=>cards.state());
   answer('card-save',['object'],card=>told(cards.save(card)));
   answer('card-remove',['string'],id=>told(cards.remove(id)));
+  answer('card-hide',['string','boolean'],(id,hidden)=>told(cards.setHidden(id,hidden)));
   answer('card-open',['string'],async id=>{const card=cards.find(id);if(!card)return told({ok:false,why:'error.card'});if(DEMO){await new Promise(resolve=>setTimeout(resolve,900));return{ok:true};}return told(await openCard(card,shell));});
   answer('pick-target',['boolean'],async folder=>{const picked=await dialog.showOpenDialog(win,{title:t(folder?'edit.pickFolder':'edit.pickFile'),properties:[folder?'openDirectory':'openFile','dontAddToRecent']});return picked.canceled?null:picked.filePaths[0];});
   answer('settings',[],shown);

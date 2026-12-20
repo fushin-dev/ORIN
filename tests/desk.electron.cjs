@@ -24,6 +24,10 @@ async function main(){
  check('a right-click opens it for changing',await js("cardName.value==='Trial'&&!cardRemove.hidden"));await js('cardRemove.click();cardRemove.click()');check('and it can be removed',await until(()=>js(`deckState().cards.length===${before}`)));
  await js("document.getElementById('settingsButton').click()");await wait(200);await shoot('settings');check('settings show the version and the updates',await js("document.getElementById('updateLine').textContent.includes('0.')"));
  await js("document.getElementById('set-muted').click()");check('silence reaches the desk',await until(()=>js("document.body.classList.contains('is-muted')")));
+ const shown=await js('deckState().cards.length');await js("document.querySelector('[id^=show-]').click()");
+ check('a card can be hidden from the settings',await until(()=>js(`deckState().cards.length===${shown-1}&&!!document.querySelector('[id^=show-]:not(:checked)')`)),await js('deckState().cards.length'));await shoot('settings-cards');
+ await js("[...document.querySelectorAll('#settingsList .button')].find(b=>/Show all/.test(b.textContent)).click()");
+ check('and shown again',await until(()=>js(`deckState().cards.length===${shown}`)));
  await js("const s=document.getElementById('set-language');s.value='tr';s.dispatchEvent(new Event('change'))").catch(()=>{});
  check('the language changes at once',await until(()=>js("document.documentElement.lang==='tr'&&document.getElementById('addButton').title==='Kart ekle'").catch(()=>false)));await loaded();await wait(800);await shoot('desk-tr');
  check('the choice is remembered',JSON.parse(fs.readFileSync(path.join(data,'settings.json'),'utf8')).lang==='tr');

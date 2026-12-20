@@ -3,7 +3,7 @@
 (()=>{
  const {t,LANGS}=window.OrinText,bridge=window.orinHost,desk=window.OrinDesk,$=id=>document.getElementById(id),list=$('settingsList');
  const CODES={Space:'Space',Insert:'Insert',Home:'Home',End:'End',PageUp:'PageUp',PageDown:'PageDown',ArrowUp:'Up',ArrowDown:'Down',ArrowLeft:'Left',ArrowRight:'Right',Pause:'Pause'},SHOWN={Control:'Ctrl',Super:'Win'};
- let now=null,update={phase:'off'},picking=null,notes={};
+ let now=null,update={phase:'off'},picking=null,notes={},cardRows=[],sureId=null;
  const box=window.OrinDialog($('settingsOverlay'),{onClose:()=>{if(picking)void stopPicking();}});
 
  // ---------- pieces ----------
@@ -48,6 +48,20 @@
   const busy=['checking','found','progress'].includes(update.phase),act=update.phase==='ready'?button(t('set.restart'),()=>void bridge.installUpdate(),'is-main'):button(t('set.check'),()=>void bridge.checkUpdate().catch(()=>{}));
   act.disabled=busy||update.phase==='off';const el=line(t('set.version',{version:now.version}),t('update.'+update.phase,update),act);el.id='updateLine';el.setAttribute('role','status');return el;
  }
+ // ---------- cards: shown or hidden, or taken away ----------
+ const loadCards=async()=>{try{cardRows=(await bridge.getCards()).map(({state:_state,...card})=>card);}catch{cardRows=[];}};
+ async function cardChanged(focusId){await loadCards();dispatchEvent(new Event('orin:cards-changed'));draw();if(focusId)$(focusId)?.focus();}
+ function cardLine(card){
+  const el=node('span','switch'),input=node('input');Object.assign(input,{type:'checkbox',checked:!card.hidden,id:'show-'+card.id});input.setAttribute('aria-label',t('set.cardShown',{name:card.name}));
+  input.addEventListener('change',async()=>{const result=await bridge.hideCard(card.id,!input.checked).catch(()=>({ok:false}));if(!result.ok)window.OrinBar.say(result.message||t('error.card'),true);await cardChanged(input.id);});el.append(input,node('i'));
+  const sure=sureId===card.id,gone=button(sure?t('set.cardSure'):t('set.cardRemove'),async()=>{if(!sure){sureId=card.id;draw();$('remove-'+card.id)?.focus();return;}sureId=null;const result=await bridge.removeCard(card.id).catch(()=>({ok:false}));window.OrinBar.say(result.ok?t('edit.removed',{name:card.name}):result.message||t('error.card'),!result.ok);await cardChanged();},sure?'is-danger':'');gone.id='remove-'+card.id;
+  return line(card.name,card.hidden?t('set.cardHidden'):card.subtitle||t('edit.'+card.kind),el,gone);
+ }
+ function cardList(){
+  if(!cardRows.length)return[node('p','empty',t('set.cardsNone'))];
+  const hidden=cardRows.filter(card=>card.hidden),all=hidden.length?[line(t('set.cardsHidden',{count:hidden.length}),'',button(t('set.cardsShowAll'),async()=>{for(const card of hidden)await bridge.hideCard(card.id,false).catch(()=>{});await cardChanged();}))]:[];
+  return[...all,...cardRows.map(cardLine)];
+ }
  function resetPlaces(){desk.resetLayout();window.OrinBar.resetIcons();window.OrinBar.say(t('note.reset'));}
 
  // ---------- the list ----------
@@ -57,6 +71,7 @@
    languages(),toggle('fullscreen',now.fullscreen,on=>keep('fullscreen',on)),toggle('tray',now.trayOnly,on=>keep('trayOnly',on)),toggle('startup',now.startup,on=>keep('startup',on),!now.canStartup),
    toggle('muted',now.muted,on=>keep('muted',on)),toggle('sound',prefs.sound,on=>desk.setPref('sound',on)),volume(),toggle('lite',prefs.lite,on=>desk.setPref('lite',on)),
    line(t('set.places'),t('set.places.note'),button(t('set.reset'),resetPlaces)),
+   node('h3','',t('set.cards')),...cardList(),
    node('h3','',t('set.keys')),...now.keys.keys.map(keyLine),
    node('h3','',t('set.updates')),toggle('autoUpdate',now.autoUpdate,on=>keep('autoUpdate',on)),updates());
   list.parentElement.scrollTop=at;
@@ -66,6 +81,6 @@
   if(!box.isOpen())return;const id=document.activeElement?.id;draw();if(id)$(id)?.focus();
  }
  function showUpdate(value){update=value;$('updateDot').hidden=update.phase!=='ready';const old=$('updateLine');if(old&&now)old.replaceWith(updates());}
- $('settingsButton').addEventListener('click',()=>{notes={};draw();box.open(list.querySelector('select'));});
+ $('settingsButton').addEventListener('click',async()=>{notes={};sureId=null;await loadCards();draw();box.open(list.querySelector('select'));});
  if(!bridge)return;bridge.onSettings(apply);bridge.onUpdate(showUpdate);void bridge.getSettings().then(apply);void bridge.getUpdate().then(showUpdate);
 })();

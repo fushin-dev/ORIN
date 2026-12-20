@@ -28,6 +28,8 @@ button,input,select{font:inherit}
 .button.is-main{background:linear-gradient(180deg,#e9b64d,#b9781f);border-color:#f1cd7e;color:#1b1207;font-weight:700}
 .button.is-main:hover:not(:disabled){background:linear-gradient(180deg,#f6cd72,#c98a2c)}
 .button.is-quiet{margin-right:auto;border-color:transparent;background:none;color:#ff9a86}
+.button.is-danger{border-color:#ff9a86;color:#ff9a86}
+.dialog .empty{margin:6px 0;color:#bfb29c}
 .button.capturing{background:#3a2d16;border-color:var(--gold-text)}
 .dialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 .icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}

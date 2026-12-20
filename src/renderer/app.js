@@ -7,8 +7,8 @@
  if(!bridge){bar.say(t('note.noBridge'),true);return;}
  async function refresh(){
   const rows=await bridge.getCards(),look=JSON.stringify(rows);if(look===drawn)return;drawn=look;cards=rows;
-  desk.sync(rows.map(card=>{const broken=card.state==='broken';return{...card,broken,state:broken?'blocked':card.state,stateLabel:t('state.'+card.state),title:broken?t('error.gone'):t('card.title',{name:card.name})};}));
-  if(!rows.length)bar.say(t('note.empty'));
+  desk.sync(rows.filter(card=>!card.hidden).map(card=>{const broken=card.state==='broken';return{...card,broken,state:broken?'blocked':card.state,stateLabel:t('state.'+card.state),title:broken?t('error.gone'):t('card.title',{name:card.name})};}));
+  if(!rows.length)bar.say(t('note.empty'));else if(!rows.some(card=>!card.hidden))bar.say(t('note.allHidden'));
  }
  const refreshQuietly=()=>{if(!document.hidden&&!opening)refresh().catch(()=>{});};
  /** Opens a card while it breaks apart; null while another one is still being opened. */
@@ -18,6 +18,7 @@
  }
  desk.handle({launch,say:bar.say});window.OrinCardEditor.onSaved(text=>{bar.say(text);refreshQuietly();});
  $('addButton').addEventListener('click',()=>window.OrinCardEditor.edit());
+ addEventListener('orin:cards-changed',()=>{drawn='';refreshQuietly();});
  $('stage').addEventListener('contextmenu',event=>{
   const id=event.target.closest?.('.card')?.dataset.id,card=cards.find(row=>row.id===id);if(!card)return;event.preventDefault();
   const {state:_state,...plain}=card;window.OrinCardEditor.edit(plain);

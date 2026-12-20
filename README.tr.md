@@ -15,7 +15,7 @@ Windows için, aynı zamanda küçük bir evren olan bir masaüstü başlatıcı
 
 ## Neler yapar
 
-- **Kartlar.** **+** ile program, dosya, klasör ya da web adresi ekle. Çift tıklayınca açılır: kart çatlar, parçaları ORIN'in başına akar. Yukarı çekip istediğin yere koy; sağ tıklayıp değiştir ya da kaldır.
+- **Kartlar.** **+** ile program, dosya, klasör ya da web adresi ekle. Çift tıklayınca açılır: kart çatlar, parçaları ORIN'in başına akar. Yukarı çekip istediğin yere koy; sağ tıklayıp değiştir ya da kaldır. **Ayarlar → Kartlar** bölümünden bir kartı silmeden masadan gizleyebilir ya da kaldırabilirsin.
 - **Yaşayan gökyüzü.** Bir gezegene tıkla, ORIN onu ışık ipliklerine ayırsın; sonra başka renkte yeniden doğar. Uzak bir ışığa tıkla, parmağını şıklatıp söndürsün.
 - **Dört başka evren** köşelerdeki yırtık kâğıtlarda basılı. Çift tıklayınca yükselir.
 - **Kara delik.** Bir kez tıkla, ikinciden önce iyi düşün. Sonrasında ORIN'e tıkla.

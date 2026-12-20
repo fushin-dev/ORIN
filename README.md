@@ -15,7 +15,7 @@ A desktop launcher for Windows that is also a small universe. Your programs, fol
 
 ## What it does
 
-- **Cards.** Add a program, file, folder or web address with **+**. Double-click to open it: the card cracks and its pieces stream into ORIN's head. Pull a card up to place it anywhere; right-click to change or remove it.
+- **Cards.** Add a program, file, folder or web address with **+**. Double-click to open it: the card cracks and its pieces stream into ORIN's head. Pull a card up to place it anywhere; right-click to change or remove it. In **Settings → Cards** you can hide a card from the desk without losing it, or remove it.
 - **A living sky.** Click a planet and ORIN crushes it into threads of light; it is born again in other colours. Click a far light and he puts it out with a snap.
 - **Four other universes** are printed on the torn papers in the corners. Double-click one to raise it.
 - **The black hole.** Click it, and think before you click it twice. Afterwards, click ORIN.
