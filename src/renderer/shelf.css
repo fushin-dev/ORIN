@@ -1,0 +1,81 @@
+:root{--paper:#f5f2e9;--card:#fffdf7;--ink:#1d2a27;--muted:#6b7570;--line:#e0dccf;--teal:#1f6b5a;--sun:#e9a23b;--wood:#c9935a;--wood-dark:#8e5e2e;--rope:#e8dcc4;--glass:#17201ee8;--shadow:0 10px 24px #0000004d;--fast:140ms;--ease:cubic-bezier(.2,.8,.2,1);--rope-y:26px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:transparent;color:var(--ink);font:13px/1.4 "Segoe UI Variable Text","Segoe UI",sans-serif;overflow:hidden;user-select:none}
+kbd{font:600 10.5px/1 "Cascadia Mono",Consolas,monospace;padding:2px 5px;border:1px solid #ffffff40;border-bottom-width:2px;border-radius:4px;background:#ffffff14;color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease),transform var(--fast) var(--ease)}
+button:active{transform:translateY(1px)}
+button:focus-visible,.peg:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+
+/* ---------- clothesline ---------- */
+.shelf{position:relative;height:100%}
+.rope{position:absolute;inset:0 0 auto 0;width:100%;height:120px;pointer-events:none;overflow:visible}
+.rope-line{fill:none;stroke:var(--rope);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 1px 0 #6d5a3a)}
+.rope-shadow{fill:none;stroke:#00000040;stroke-width:3;transform:translateY(5px);filter:blur(2px)}
+.shelf-bar{position:absolute;top:6px;right:12px;z-index:5;display:flex;align-items:center;gap:12px;padding:5px 6px 5px 14px;border-radius:12px;background:var(--glass);color:#f3efe4;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.shelf-bar h1{margin:0;font:700 14px/1 "Segoe UI Variable Display","Segoe UI",sans-serif;display:flex;gap:6px;align-items:baseline}
+.shelf-count{font:500 11px/1 "Cascadia Mono",Consolas,monospace;color:#b9c4bf}
+.shelf-filters{display:flex;gap:2px;padding:2px;border-radius:9px;background:#ffffff12}
+.shelf-filters button{border:0;background:transparent;padding:4px 9px;border-radius:7px;color:#c9d1cd;font-size:12px}
+.shelf-filters button:hover{color:#fff}
+.shelf-filters button[aria-checked="true"]{background:#f3efe4;color:var(--ink)}
+.shelf-hint{margin:0;color:#aeb8b3;font-size:11.5px;padding-right:6px}
+.shelf-list{list-style:none;margin:0;padding:calc(var(--rope-y) - 10px) 40px 0;height:100%;display:flex;align-items:flex-start;gap:18px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.shelf-list::-webkit-scrollbar{display:none}
+.peg{--drop:0px;--tilt:0deg;flex:0 0 150px;position:relative;padding-top:12px;cursor:grab;outline:none;transform:translateY(var(--drop)) rotate(var(--tilt));transform-origin:50% 4px;transition:transform 260ms var(--ease)}
+.peg:hover{animation:swing 900ms var(--ease)}
+.peg[aria-selected="true"]{transform:translateY(calc(var(--drop) + 6px)) rotate(0deg) scale(1.06);z-index:2}
+.peg:active{cursor:grabbing}
+@keyframes swing{0%{transform:translateY(var(--drop)) rotate(var(--tilt))}30%{transform:translateY(var(--drop)) rotate(calc(var(--tilt) + 4deg))}65%{transform:translateY(var(--drop)) rotate(calc(var(--tilt) - 2.5deg))}100%{transform:translateY(var(--drop)) rotate(var(--tilt))}}
+/* wooden clothespin sitting on the rope */
+.pin{position:absolute;top:-2px;left:50%;width:12px;height:30px;transform:translateX(-50%);z-index:3;border-radius:3px 3px 4px 4px;background:linear-gradient(90deg,var(--wood-dark) 0 12%,var(--wood) 12% 46%,#7a4f26 46% 54%,var(--wood) 54% 88%,var(--wood-dark) 88%);box-shadow:0 2px 3px #0006}
+.pin::after{content:"";position:absolute;left:-2px;right:-2px;top:9px;height:5px;border-radius:2px;background:#b7bcc0;box-shadow:inset 0 -1px 0 #7d8389}
+.print{background:#fbfaf6;padding:6px 6px 0;border-radius:4px;box-shadow:var(--shadow),0 0 0 1px #0000001a}
+.peg[aria-selected="true"] .print{box-shadow:0 0 0 3px var(--sun),var(--shadow)}
+.shelf-thumb{height:98px;display:grid;place-items:center;background:repeating-conic-gradient(#efebe0 0 25%,#f8f5ec 0 50%) 0 0/12px 12px;position:relative;overflow:hidden;border-radius:2px}
+.shelf-thumb img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.shelf-thumb .file-ext{font:700 15px/1 "Cascadia Mono",Consolas,monospace;color:var(--muted);text-transform:uppercase}
+.shelf-badge{position:absolute;left:5px;bottom:5px;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#fffdf7eb;color:var(--teal);border:1px solid #cfe0d8}
+.shelf-clear{border:0;background:#ffffff1c;color:#f3efe4;padding:4px 10px;font-size:12px}
+.shelf-clear:hover{background:#ffffff30}
+/* copied text: a ruled note instead of a photo */
+.shelf-thumb.note{display:block;padding-top:16px;background:repeating-linear-gradient(#fff6cf 0 15px,#eadca6 15px 16px)}
+.shelf-thumb .note-text{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0 24px 0 7px;font:600 11px/16px "Segoe UI",sans-serif;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.shelf-badge.text{color:#6a4a9c;border-color:#d9cdea}
+.shelf-badge.download{color:#8a5a12;border-color:#ecd7b2}
+.shelf-num{position:absolute;right:5px;top:5px;min-width:16px;height:16px;display:grid;place-items:center;font:700 10px/1 "Cascadia Mono",Consolas,monospace;color:#fff;background:#1d2a27c0;border-radius:4px}
+.shelf-num:empty{display:none}
+.shelf-info{padding:5px 2px 6px;display:grid;gap:1px}
+.shelf-name{font-weight:600;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shelf-sub{color:var(--muted);font-size:10.5px}
+.shelf-empty{position:absolute;left:50%;top:70px;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;background:var(--glass);color:#f3efe4}
+
+/* ---------- preview (opaque panel) ---------- */
+.preview{display:flex;flex-direction:column;height:100%;background:var(--paper);border:1px solid #cfc8b6;border-radius:12px;overflow:hidden}
+.preview kbd{border-color:#cfc8b6;background:#fff;color:var(--ink)}
+.preview button:hover{border-color:#b9b29e}
+.preview button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.preview button.primary kbd{background:#ffffff22;border-color:#ffffff55;color:#fff}
+.preview button.ghost{background:transparent;border-color:transparent}
+.preview button.ghost:hover{background:#0000000a}
+.preview button[aria-pressed="true"]{background:var(--sun);border-color:#c98420;color:#2a1a04}
+.preview button:focus-visible{outline-color:var(--teal)}
+.preview-head{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.preview-head h2{margin:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview-meta{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.preview-stage{flex:1;display:grid;place-items:center;min-height:0;background:repeating-conic-gradient(#ece7da 0 25%,#f6f3ea 0 50%) 0 0/18px 18px;position:relative}
+.preview-stage canvas{display:block;max-width:100%;max-height:100%}
+.preview.cropping canvas{cursor:crosshair}
+.preview-text{width:min(820px,100% - 48px);max-height:calc(100% - 48px);margin:0;padding:20px 24px;overflow:auto;background:#fffdf7;border:1px solid var(--line);border-radius:10px;font:14px/1.6 "Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.preview-file{display:grid;justify-items:center;gap:12px;color:var(--muted);cursor:grab}
+.preview-file img{width:96px;height:96px;object-fit:contain}
+.preview-foot{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+.preview-status{margin:0;color:var(--muted);flex:1}
+.preview-status.ok{color:var(--teal);font-weight:600}
+.preview-status.error{color:#a5603f}
+.preview-actions{display:flex;gap:8px}
+
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-weight:600;box-shadow:var(--shadow);animation:toast-in 160ms var(--ease)}
+.shelf-mode .toast{bottom:auto;top:150px}
+@keyframes toast-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

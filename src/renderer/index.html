@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="orin/desk.css"><link rel="stylesheet" href="orin/panels.css">
 <script src="brand.js" defer></script><script src="text.js" defer></script><script src="icons.js" defer></script>
 <script src="orin/clock.js" defer></script><script src="orin/paper-math.js" defer></script><script src="orin/threads-gl.js" defer></script><script src="orin/space.js" defer></script><script src="orin/deck-math.js" defer></script><script src="orin/orin.js" defer></script><script src="orin/veins-map.js" defer></script><script src="orin/veins.js" defer></script><script src="orin/orin-parts.js" defer></script><script src="orin/shatter-math.js" defer></script><script src="orin/opening.js" defer></script><script src="orin/crush.js" defer></script><script src="orin/lights.js" defer></script><script src="orin/board.js" defer></script><script src="orin/rift-skin.js" defer></script><script src="orin/rift.js" defer></script><script src="orin/collapse.js" defer></script><script src="orin/finale.js" defer></script><script src="orin/laugh.js" defer></script><script src="orin/paper.js" defer></script><script src="orin/deck.js" defer></script><script src="orin/bar.js" defer></script>
-<script src="dialog.js" defer></script><script src="card-editor.js" defer></script><script src="settings.js" defer></script><script src="app.js" defer></script></head>
+<script src="dialog.js" defer></script><script src="card-editor.js" defer></script><script src="settings.js" defer></script><script src="shortcuts.js" defer></script><script src="app.js" defer></script></head>
 <body><div class="app-shell">
 <div id="world" class="orin-world">
 <svg class="defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="orin-gold" gradientUnits="userSpaceOnUse" x1="4" y1="2" x2="26" y2="30"><stop offset="0" stop-color="#fff0b3"/><stop offset=".38" stop-color="#e9b64d"/><stop offset=".62" stop-color="#b9781f"/><stop offset="1" stop-color="#f3cc6b"/></linearGradient></defs></svg>
@@ -24,6 +24,9 @@
 <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span><span data-brand></span><small id="deskDate"></small></span><svg class="muted-mark" viewBox="0 0 24 24" role="img" data-t-label="bar.muted"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM16 9.500l5 5M21 9.500l-5 5"/></svg></div></header>
 <nav class="bar" aria-label="ORIN">
 <button id="addButton" class="bar-icon" type="button" data-t-label="bar.add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button id="shelfButton" class="bar-icon" type="button" data-t-label="bar.shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5.500q9.500 4 19 0"/><path d="M6 7v9.500h5V8.200M13 8.200v6.300h5V7"/></svg></button>
+<button id="downloadsButton" class="bar-icon" type="button" data-t-label="bar.downloads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg></button>
+<button id="shortcutsButton" class="bar-icon" type="button" data-t-label="bar.shortcuts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.800 6.500h18.400v11H2.800z"/><path d="M6.300 10h.1M9.900 10h.1M13.600 10h.1M17.400 10h.1M7.500 14h9"/></svg></button>
 <button id="settingsButton" class="bar-icon" type="button" data-t-label="bar.settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M12 2.600v3M12 18.400v3M21.400 12h-3M5.600 12h-3M18.600 5.400l-2.100 2.100M7.500 16.500l-2.100 2.100M18.600 18.600l-2.100-2.100M7.500 7.500 5.400 5.400"/><circle cx="12" cy="12" r="6.400"/></svg><i id="updateDot" class="dot" hidden></i></button>
 <button id="fullscreenButton" class="bar-icon" type="button" data-t-label="bar.fullscreen" data-gap aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <button id="minimizeButton" class="bar-icon" type="button" data-t-label="bar.minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500h14"/></svg></button>
@@ -44,5 +47,14 @@
 <div id="settingsOverlay" class="dialog-overlay" hidden><section id="settingsDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
  <header><h2 id="settingsTitle" data-t="set.title"></h2><button class="dialog-close" type="button" data-close data-t-label="set.close">×</button></header>
  <div id="settingsList"></div>
+</section></div>
+<div id="shortcutOverlay" class="dialog-overlay" hidden><section id="shortcutDialog" class="dialog is-wide" role="dialog" aria-modal="true" aria-labelledby="shortcutTitle">
+ <header><h2 id="shortcutTitle" data-t="short.title"></h2><button class="dialog-close" type="button" data-close data-t-label="set.close">×</button></header>
+ <p class="intro" data-t="short.intro"></p>
+ <p class="intro is-plain" data-t="short.plain"></p>
+ <p id="shortcutHelper" class="note" hidden data-t="short.noHelper"></p>
+ <div id="shortcutList" class="shortcut-list"></div>
+ <p id="shortcutNote" class="note" role="status" aria-live="polite"></p>
+ <footer><button id="shortcutAdd" class="button is-left" type="button" data-t="short.add"></button><button class="button" type="button" data-close data-t="set.close"></button><button id="shortcutSave" class="button is-main" type="button" data-t="short.save"></button></footer>
 </section></div>
 </body></html>

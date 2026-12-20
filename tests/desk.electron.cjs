@@ -34,7 +34,7 @@ async function main(){
  const id=await js('deckState().centre');page.focus();page.sendInputEvent({type:'keyDown',keyCode:'Tab'});page.sendInputEvent({type:'keyUp',keyCode:'Tab'});await wait(900);
  check('Tab leaves the desk where it is',await js("document.getElementById('stage').scrollLeft===0&&document.getElementById('world').scrollLeft===0"),id);
  check('no errors in the window',!errors.length,errors);
- check('the page cannot reach other files',await js("Promise.all(['orin://desk/%2e%2e%5cmain.cjs','orin://desk/%2e%2e%2fmain.cjs','orin://desk/%5c..%5cmain.cjs','orin://other/index.html'].map(u=>fetch(u).then(r=>r.status>=400,()=>true))).then(all=>all.every(Boolean))"));
+ check('the page cannot reach other files',await js("Promise.all(['orin://desk/%2e%2e%5cmain.cjs','orin://desk/%2e%2e%2fmain.cjs','orin://desk/%5c..%5cmain.cjs','orin://other/index.html','orin://desk/media/0123456789abcdef','orin://desk/media/%2e%2e%5cmain.cjs'].map(u=>fetch(u).then(r=>r.status>=400,()=>true))).then(all=>all.every(Boolean))"));
  const failed=results.filter(ok=>!ok).length;process.stdout.write(failed?`${failed} of ${results.length} failed\n`:`all ${results.length} passed\n`);
  app.exit(failed?1:0);
 }

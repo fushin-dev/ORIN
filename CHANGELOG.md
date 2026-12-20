@@ -3,6 +3,11 @@
 ## Next
 
 - Settings → Cards: show or hide each card on the desk, show all hidden cards at once, remove a card.
+- The shelf (Alt+Shift+Space): recent screenshots, downloads and copied texts on a line at the top of the screen; preview, crop with C, copy, drag out, filters. Copied texts stay in memory only.
+- The download window (Alt+Shift+D, or paste a link on the desk): YouTube and Instagram video or sound, YouTube thumbnails, into Downloads\ORIN. yt-dlp and FFmpeg are found on PATH or in the tools folder of the profile and are not included.
+- A small video editor for downloaded videos: split, trim, remove parts, rotate, take a frame, undo; saves new files only.
+- Text shortcuts: a key pastes a saved text in any program, through a small Windows helper built from `native/OrinHelper.cs`. Saved in plain text in the profile.
+- The keys of the shelf and the download window can be changed in Settings → Keys.
 
 ## 0.1.0
 

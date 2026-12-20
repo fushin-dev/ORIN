@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title></title><link rel="stylesheet" href="shelf.css">
+<script src="brand.js" defer></script><script src="text.js" defer></script><script src="shelf-select.js" defer></script><script src="shelf.js" defer></script></head>
+<body>
+<section id="shelfView" class="shelf" aria-labelledby="shelfTitle">
+ <svg id="rope" class="rope" aria-hidden="true"><path id="ropeShadow" class="rope-shadow"/><path id="ropePath" class="rope-line"/></svg>
+ <header class="shelf-bar">
+  <h1 id="shelfTitle"><span data-t="shelf.title"></span> <span id="shelfCount" class="shelf-count"></span></h1>
+  <div class="shelf-filters" role="radiogroup" data-t-label="shelf.filters">
+   <button type="button" role="radio" data-filter="all" aria-checked="true" data-t="shelf.all"></button>
+   <button type="button" role="radio" data-filter="screenshot" aria-checked="false" data-t="shelf.screenshots"></button>
+   <button type="button" role="radio" data-filter="download" aria-checked="false" data-t="shelf.downloads"></button>
+   <button type="button" role="radio" data-filter="text" aria-checked="false" data-t="shelf.texts"></button>
+  </div>
+  <button id="clearTexts" class="shelf-clear" type="button" hidden data-t="shelf.clear"></button>
+  <p class="shelf-hint" data-t="shelf.hint"></p>
+ </header>
+ <ol id="shelfList" class="shelf-list" role="listbox" aria-multiselectable="true" aria-orientation="horizontal" data-t-label="shelf.list"></ol>
+ <p id="shelfEmpty" class="shelf-empty" hidden></p>
+</section>
+<section id="previewView" class="preview" hidden data-t-label="shelf.preview">
+ <header class="preview-head">
+  <button id="previewBack" type="button" class="ghost" data-t="shelf.back"></button>
+  <h2 id="previewName"></h2>
+  <span id="previewMeta" class="preview-meta"></span>
+ </header>
+ <div id="previewStage" class="preview-stage">
+  <canvas id="previewCanvas" draggable="true"></canvas>
+  <pre id="previewText" class="preview-text" tabindex="0" hidden></pre>
+  <div id="previewFile" class="preview-file" hidden draggable="true"><img id="previewIcon" alt=""><span data-t="shelf.notImage"></span></div>
+ </div>
+ <footer class="preview-foot">
+  <p id="previewStatus" class="preview-status" role="status" aria-live="polite"></p>
+  <div class="preview-actions">
+   <button id="actCrop" type="button"><span data-t="shelf.crop"></span> <kbd>C</kbd></button>
+   <button id="actPrimary" type="button" class="primary"></button>
+   <button id="actReveal" type="button" class="ghost" data-t="shelf.reveal"></button>
+  </div>
+ </footer>
+</section>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

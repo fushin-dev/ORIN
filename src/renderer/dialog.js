@@ -4,7 +4,7 @@
  const shell=document.querySelector('.app-shell');
  window.OrinDialog=function dialog(overlay,{onClose=()=>{}}={}){
   const box=overlay.querySelector('[role="dialog"]');let before=null;
-  const reachable=()=>[...box.querySelectorAll('button,input,select')].filter(el=>!el.disabled&&el.checkVisibility());
+  const reachable=()=>[...box.querySelectorAll('button,input,select,textarea')].filter(el=>!el.disabled&&el.checkVisibility());
   function open(first){before=document.activeElement;overlay.hidden=false;shell.inert=true;(first||reachable()[0])?.focus();}
   function close(){if(overlay.hidden)return;overlay.hidden=true;shell.inert=false;onClose();before?.focus?.();}
   overlay.addEventListener('pointerdown',event=>{if(event.target===overlay)close();});

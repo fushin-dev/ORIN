@@ -34,6 +34,8 @@
   const value=pressed(event);if(!value)return;const id=picking;picking=null;await bridge.captureKeys(false);await saveKey(id,value);
  },true);
 
+ window.OrinKeys=Object.freeze({pressed,keyName});
+
  // ---------- lines with their own control ----------
  function languages(){
   const el=node('select');el.id='set-language';el.setAttribute('aria-label',t('set.language'));
@@ -73,6 +75,7 @@
    line(t('set.places'),t('set.places.note'),button(t('set.reset'),resetPlaces)),
    node('h3','',t('set.cards')),...cardList(),
    node('h3','',t('set.keys')),...now.keys.keys.map(keyLine),
+   line(t('set.shortcuts'),t('set.shortcuts.note'),button(t('set.shortcutsOpen'),()=>{box.close();window.OrinShortcuts.open();})),
    node('h3','',t('set.updates')),toggle('autoUpdate',now.autoUpdate,on=>keep('autoUpdate',on)),updates());
   list.parentElement.scrollTop=at;
  }

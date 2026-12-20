@@ -12,6 +12,12 @@ test('every text the window asks for exists',()=>{
  const dir=path.join(__dirname,'..','src','renderer'),files=[...fs.readdirSync(dir),...fs.readdirSync(path.join(dir,'orin')).map(name=>'orin/'+name)].filter(name=>/\.(js|html)$/.test(name)&&name!=='text.js');
  for(const name of files)for(const [,key]of fs.readFileSync(path.join(dir,name),'utf8').matchAll(/(?:\b[tT]\(|data-t(?:-label)?=)['"]([a-zA-Z.]+)['"](?![+])/g))assert.ok(Object.hasOwn(TEXT.words.en,key),name+': '+key);
 });
+test('every text the shelf, the downloads and the shortcuts name exists',()=>{
+ const src=path.join(__dirname,'..','src'),files=[...fs.readdirSync(src).map(name=>path.join(src,name)),...fs.readdirSync(path.join(src,'renderer')).map(name=>path.join(src,'renderer',name))].filter(file=>/\.(cjs|js|html)$/.test(file)&&!file.endsWith('text.js'));
+ let seen=0;for(const file of files)for(const [,key]of fs.readFileSync(file,'utf8').matchAll(/['"]((?:shelf|dl|vid|short|key|set|bar|tray)\.[a-zA-Z.]+)['"]/g)){if(/\.(c?js|css|html)$/.test(key))continue;seen++;assert.ok(Object.hasOwn(TEXT.words.en,key),path.basename(file)+': '+key);}
+ assert.ok(seen>150,String(seen));
+ const {EXPLAIN}=require('../src/shortcuts.cjs');for(const key of Object.values(EXPLAIN))assert.ok(Object.hasOwn(TEXT.words.en,key),key);
+});
 test('an unknown language falls back to English',()=>{assert.equal(TEXT.speaker('xx')('say.silence'),'Silence.');});
 
 test('a card is saved, changed, read again and removed',()=>{

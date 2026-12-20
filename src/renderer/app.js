@@ -24,6 +24,15 @@
   const {state:_state,...plain}=card;window.OrinCardEditor.edit(plain);
  });
  for(const [id,action]of [['minimizeButton','minimize'],['closeButton','close'],['fullscreenButton','fullscreen']])$(id).addEventListener('click',()=>void bridge.windowControl(action));
+ $('shelfButton').addEventListener('click',()=>void bridge.openShelf().catch(()=>{}));
+ $('downloadsButton').addEventListener('click',()=>void bridge.openDownloads(null).catch(()=>{}));
+ // A video link pasted anywhere on the desk opens the download window with it.
+ document.addEventListener('paste',event=>{
+  if(event.target instanceof HTMLInputElement||event.target instanceof HTMLTextAreaElement||document.querySelector('.dialog-overlay:not([hidden])'))return;
+  const text=(event.clipboardData?.getData('text')||'').trim();
+  if(!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|instagram\.com)\//i.test(text))return;
+  event.preventDefault();void bridge.openDownloads(text).catch(()=>{});
+ });
  addEventListener('keydown',event=>{if(event.key==='F11'){event.preventDefault();if(!event.repeat)void bridge.windowControl('fullscreen');}});
  setInterval(refreshQuietly,REFRESH_MS);refresh().catch(()=>bar.say(t('error.card'),true));
 })();

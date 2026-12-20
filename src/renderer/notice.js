@@ -1,3 +1,5 @@
 'use strict';
 // The words come with the address of the page; they are only ever shown as text.
-for(const [name,value]of new URLSearchParams(location.search)){const el=document.getElementById(name);if(el)el.textContent=value;}
+const words=new URLSearchParams(location.search);
+for(const name of ['title','body'])document.getElementById(name).textContent=words.get(name)||'';
+if(words.get('error')==='1'){document.querySelector('section').classList.add('error');document.querySelector('.notice-icon').textContent='!';}

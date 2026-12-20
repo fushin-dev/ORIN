@@ -25,6 +25,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run test:desk
+      - name: Build the Windows helper for text shortcuts
+        run: node scripts/build-helper.cjs
       - name: Build and upload to a draft release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

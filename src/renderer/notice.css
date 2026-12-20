@@ -8,4 +8,5 @@ section{position:relative;height:92px;box-sizing:border-box;padding:0 18px 0 16p
 strong{display:block;color:#f5f1e8;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 p{margin:3px 0 0;color:#a9a49b;font-size:12.5px;max-height:35px;overflow:hidden}
 p:empty{display:none}
+section.error .notice-icon{background:radial-gradient(circle,#0b0b0d 0 61%,#ff8a75 65%,#c8402c 69%,#c8402c00 73%);color:#ffb9ad}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
