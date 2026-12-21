@@ -45,6 +45,16 @@ ORIN yalnız senin bilgisayarında çalışır. Hesap istemez, veri toplamaz. Ke
 
 **Bütün tuşlar ve incelikler, resimleriyle:** [Raf](docs/shelf.tr.md) · [Video indirme ve düzenleme](docs/download.tr.md)
 
+## Kartlarını bir yapay zekâ ajanına ekletmek
+
+Claude Code'a (ya da komut çalıştırabilen herhangi bir ajana) *"notlar klasörümü ORIN'e ekle"* de, ekler. Depoda bunun için bir beceri ([`.claude/skills/orin-add-card`](.claude/skills/orin-add-card/SKILL.md)) ve arkasında küçük bir komut var:
+
+```
+node scripts/add-card.cjs --name "Notlar" --target "D:\Notlar" --icon book
+```
+
+Kart ORIN'in kart gelen kutusuna bırakılır ve birkaç saniye içinde, yeniden başlatmadan masada belirir. ORIN onu **+** düğmesiyle aynı kurallarla denetler; yani bir ajan, bir kartın zaten açamayacağı hiçbir şeyi içeri sokamaz. Beceriyi bu klasörün dışında da kullanmak için `orin-add-card` klasörünü `%USERPROFILE%\.claude\skills` içine kopyala.
+
 ## Kaynaktan çalıştırma
 
 Node.js 22 ya da yenisi gerekir.

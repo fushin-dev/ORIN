@@ -45,6 +45,16 @@ ORIN works on your computer only. It has no account and collects nothing. On its
 
 **Every key and trick, with pictures:** [The shelf](docs/shelf.md) · [Downloading and editing videos](docs/download.md)
 
+## Let an AI agent add your cards
+
+Tell Claude Code (or any agent that can run a command) *"add my notes folder to ORIN"* and it can. The repository has a skill for it in [`.claude/skills/orin-add-card`](.claude/skills/orin-add-card/SKILL.md) and a small command behind it:
+
+```
+node scripts/add-card.cjs --name "Notes" --target "D:\Notes" --icon book
+```
+
+The card goes into ORIN's card inbox and shows up on the desk in a few seconds, no restart. ORIN checks it with the same rules as the **+** button, so an agent cannot slip in anything a card could not open anyway. To use the skill outside this folder, copy `orin-add-card` into `%USERPROFILE%\.claude\skills`.
+
 ## Run it from the source
 
 You need Node.js 22 or newer.

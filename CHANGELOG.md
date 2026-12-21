@@ -1,5 +1,9 @@
 # Changes
 
+## Next
+
+- Cards can be handed in from outside: `scripts/add-card.cjs` leaves a checked card in `<profile>\card-inbox`, and ORIN takes it in within seconds. A skill in `.claude/skills/orin-add-card` lets an AI agent do it for you.
+
 ## 0.2.0
 
 - Settings → Cards: show or hide each card on the desk, show all hidden cards at once, remove a card.

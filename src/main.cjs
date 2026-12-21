@@ -1,7 +1,7 @@
 'use strict';
 const {app,BrowserWindow,ClipboardItem,Menu,Tray,clipboard,dialog,globalShortcut,ipcMain,nativeImage,net,protocol,screen,session,shell}=require('electron');
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
-const {Settings}=require('./settings.cjs'),{Cards,openCard,starters}=require('./cards.cjs'),{Hotkeys}=require('./hotkeys.cjs'),{Updates,usable}=require('./updates.cjs'),{Notice}=require('./notice.cjs');
+const {Settings}=require('./settings.cjs'),{Cards,openCard,starters}=require('./cards.cjs'),{takeInbox,inboxOf}=require('./card-inbox.cjs'),{Hotkeys}=require('./hotkeys.cjs'),{Updates,usable}=require('./updates.cjs'),{Notice}=require('./notice.cjs');
 const {ShelfService}=require('./shelf.cjs'),{ShelfWindow,KEYS:SHELF_KEYS}=require('./shelf-window.cjs'),{mediaResponse}=require('./media-stream.cjs');
 const {MediaDownloadService,findTools,classify}=require('./media-download.cjs'),{VideoEditService}=require('./video-edit.cjs'),{DownloadWindow,KEYS:DOWNLOAD_KEYS}=require('./download-window.cjs'),{ShortcutService,NativeHelper}=require('./shortcuts.cjs');
 const TEXT=require('./renderer/text.js'),BRAND=require('./renderer/brand.js');
@@ -41,8 +41,10 @@ if(!app.requestSingleInstanceLock()){app.quit();}else{
   });
  }
  const told=result=>result.why?{...result,message:t(result.why)}:result;
+ /** Cards handed in by scripts/add-card.cjs; the desk asks for its cards every few seconds, so they appear without a restart. Never in the demo. */
+ const takeCards=()=>{if(!DEMO&&cards)takeInbox(inboxOf(app.getPath('userData')),cards,log);};
  function listen(){
-  answer('cards',[],()=>cards.state());
+  answer('cards',[],()=>{takeCards();return cards.state();});
   answer('card-save',['object'],card=>told(cards.save(card)));
   answer('card-remove',['string'],id=>told(cards.remove(id)));
   answer('card-hide',['string','boolean'],(id,hidden)=>told(cards.setHidden(id,hidden)));
@@ -113,6 +115,7 @@ if(!app.requestSingleInstanceLock()){app.quit();}else{
   const demo=()=>{const rows=JSON.parse(fs.readFileSync(path.join(__dirname,'..','demo','cards.json'),'utf8'));return rows[lang()]||rows.en;},noKeys={register:()=>true,unregister(){}};
   cards=new Cards({file:path.join(app.getPath('userData'),DEMO?'demo-cards.json':'cards.json'),starters:()=>DEMO?demo():starters({folder:name=>app.getPath(name),t}),onLog:log});
   if(DEMO)cards.state=async()=>cards.list().map(card=>({...card,state:'ready'}));
+  takeCards();
   keys=new Hotkeys({globalShortcut:DEMO||option('check')!==undefined?noKeys:globalShortcut,chosen:settings.get('keys'),save:chosen=>settings.set('keys',chosen),onChange:()=>changed(),onLog:log,
    actions:{show:{usual:['Alt+Super+Home'],run:toggle},shelf:{usual:SHELF_KEYS,run:()=>shelfWindow.toggle()},downloads:{usual:DOWNLOAD_KEYS,run:()=>downloadWindow.toggle()},mute:{usual:['Alt+Super+O','Control+Alt+Shift+O'],run:toggleMute},icons:{usual:['Alt+Super+S','Control+Alt+Shift+Y'],run:()=>send('reset-icons')}}});
   notice=new Notice({BrowserWindow,screen,home:HOME});startTools(SANDBOX?noKeys:globalShortcut);

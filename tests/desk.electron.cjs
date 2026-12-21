@@ -22,6 +22,9 @@ async function main(){
  check('the new card joins the row',await until(()=>js(`deckState().cards.length===${before+1}`)),await js('deckState().cards.length'));
  await js("[...document.querySelectorAll('.card')].find(el=>el.querySelector('.name').textContent==='Trial').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))");
  check('a right-click opens it for changing',await js("cardName.value==='Trial'&&!cardRemove.hidden"));await js('cardRemove.click();cardRemove.click()');check('and it can be removed',await until(()=>js(`deckState().cards.length===${before}`)));
+ const handed=require('../scripts/add-card.cjs').main(['--name','From outside','--target','https://example.org/','--data',data]);
+ check('a card handed in by scripts/add-card.cjs reaches the desk without a restart',handed.ok&&await until(()=>js(`deckState().cards.length===${before+1}`),25000),handed);
+ check('and its inbox file is gone',!fs.existsSync(handed.inbox));
  await js("document.getElementById('settingsButton').click()");await wait(200);await shoot('settings');check('settings show the version and the updates',await js("document.getElementById('updateLine').textContent.includes('0.')"));
  await js("document.getElementById('set-muted').click()");check('silence reaches the desk',await until(()=>js("document.body.classList.contains('is-muted')")));
  const shown=await js('deckState().cards.length');await js("document.querySelector('[id^=show-]').click()");
